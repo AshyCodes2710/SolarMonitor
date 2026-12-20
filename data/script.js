@@ -11,6 +11,11 @@ async function updateDashboard() {
 
         const data = await response.json();
 
+        if (!data.sensorReady) {
+            status.textContent = "● SENSOR DISCONNECTED";
+        return;
+}
+
         document.getElementById("voltage").textContent =
             data.voltage.toFixed(2);
 
