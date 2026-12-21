@@ -21,7 +21,7 @@
 #define OLED_RESET -1
 #define OLED_ADDRESS 0x3C
 
-// -------------------- OBJECTS --------------------
+// initialize the ina219 sensor and the server hosting for the web interface
 
 WebServer server(HTTP_PORT);
 
@@ -106,7 +106,7 @@ void configureRoutes() {
     });
 }
 
-// -------------------- SENSOR INITIALIZATION --------------------
+// initalize INA219 sensor
 
 void initializeSensor() {
 
@@ -122,7 +122,7 @@ void initializeSensor() {
     }
 }
 
-// -------------------- OLED INITIALIZATION --------------------
+// intialize OLED display
 
 void initializeDisplay() {
 
@@ -154,7 +154,7 @@ void initializeDisplay() {
     Serial.println("OLED initialized successfully.");
 }
 
-// -------------------- SENSOR READING --------------------
+// sensor readings update
 
 void updateSensorReadings() {
 
@@ -192,7 +192,7 @@ void updateSensorReadings() {
     );
 }
 
-// -------------------- OLED UPDATE --------------------
+// update OLED display.
 
 void updateOLED() {
 
@@ -253,7 +253,7 @@ void updateOLED() {
     display.display();
 }
 
-// -------------------- SETUP --------------------
+// setup n loop :) 
 
 void setup() {
 
@@ -303,8 +303,6 @@ void setup() {
     lastSampleTime = millis();
     lastDisplayTime = millis();
 }
-
-// -------------------- MAIN LOOP --------------------
 
 void loop() {
 
