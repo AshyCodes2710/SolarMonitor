@@ -11,7 +11,7 @@
 
 #include "config.h"
 
-// -------------------- HARDWARE CONFIGURATION --------------------
+// hardware
 
 #define SDA_PIN 21
 #define SCL_PIN 22
@@ -33,7 +33,7 @@ Adafruit_SSD1306 display(
     OLED_RESET
 );
 
-// -------------------- SENSOR DATA --------------------
+// solarpanel data (calling it a sensor for simplicity)
 
 float voltage = 0.0;
 float current = 0.0;
@@ -49,7 +49,7 @@ unsigned long lastDisplayTime = 0;
 const unsigned long SAMPLE_INTERVAL = 1000;
 const unsigned long DISPLAY_INTERVAL = 500;
 
-// -------------------- FRONTEND FILE SERVER --------------------
+// frontend FS
 
 void serveFile(const char* path, const char* contentType) {
 
@@ -65,7 +65,7 @@ void serveFile(const char* path, const char* contentType) {
     file.close();
 }
 
-// -------------------- API --------------------
+// API handling
 
 void handleApiData() {
 
@@ -83,7 +83,7 @@ void handleApiData() {
     server.send(200, "application/json", json);
 }
 
-// -------------------- ROUTES --------------------
+// routes
 
 void configureRoutes() {
 
